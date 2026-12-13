@@ -73,6 +73,7 @@ mask:radial-gradient(circle 9px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat
 .t.mystery .stub{flex-basis:96px;font-size:48px}
 .t.mystery b{font-size:30px}
 .t.mystery em{font-size:22px;letter-spacing:4px}
+.note{text-align:center;font-size:13px;font-style:italic;opacity:.8;margin:0 auto 16px;max-width:560px}
 .spons{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:110px;border:3px dashed var(--navy);border-radius:18px;font-weight:700;opacity:.8;background:rgba(255,255,255,.25)}
 .spons span{font-size:28px}
 .full{width:100vw;margin-left:calc(50% - 50vw);border-radius:0;border-left:0;border-right:0;padding:30px clamp(14px,3vw,40px)}
@@ -100,6 +101,7 @@ footer{text-align:center;padding:0 16px 34px;font-size:14px;opacity:.85}
     <h2>Les lots à gagner</h2>
     <p class="sub">31 lots à remporter, dont un podium de choc</p>
     <div class="podium" id="podium"></div>
+    <p class="note">Certains lots reviennent plusieurs fois : ce sont bien des lots différents, simplement identiques à gagner !</p>
     <div class="grid" id="lots"></div>
   </section>
   <section class="panel full">
@@ -126,14 +128,14 @@ var lots=[
 [7,"🎬","1 place de cinéma",""],
 [8,"🏋️","1 mois de salle premium",""],
 [9,"🎯","Laser game / bowling",""],
-[10,"✂️","32 € de réduction","chez le coiffeur"],
+[10,"✂️","32 € de réduction","chez Coiffeur Senso"],
 [11,"🏋️","1 mois de salle premium",""],
 [12,"🏊","5 séances d’aquafitness",""],
 [13,"🤸","2 places de trampoline parc",""],
 [14,"🏋️","1 mois de salle premium",""],
 [15,"🏊","5 séances d’aquafitness",""],
 [16,"🫖","Bouilloire",""],
-[17,"💇","10 % chez le coiffeur",""],
+[17,"💇","10 % de réduction","chez Design’R Coiffeur"],
 [18,"💄","Pochette Yves Rocher",""],
 [19,"🎲","1 jeu","+ 1 affiche"],
 [20,"🎲","1 jeu","+ 1 affiche"],
@@ -152,7 +154,7 @@ var lots=[
 var L=document.getElementById("lots");
 lots.forEach(function(l){var n=l[0];var d=document.createElement("div");d.className="t"+(n==31?" mystery":"");
 d.innerHTML='<div class="stub">'+l[1]+'</div><div class="body"><b>'+l[2]+'</b>'+(l[3]?'<em>'+l[3]+'</em>':'')+'</div>';L.appendChild(d)});
-var sp=[["🎲","Ludicoop"],["🍽️","Baume"],["🍺","Brasserie"],["🎬","Cinéma Palace"],["🪂","Dragonfly parachutisme"],["🐊","Ferme aux crocodiles"],["🎮","Game Factory"],["✈️","Musée Européen de l’Aviation de Chasse"],["🍬","Musée du Nougat"],["💧","Senso"],["🤸","Trampoline Park"],["🌿","Yves Rocher"],["🏍️","Quad Ardèche"],["🎓","Chabrillan"],["🏋️","Liberty gim"],["✂️","Coiffeur Senso"],["💇","Design’R Coiffeur"],["🎡","Amusoir"],["🎢","Spirou"],["✨","La fabrique"]];
+var sp=[["🎲","Ludicoop"],["🍽️","Baume"],["🍺","La brasserie"],["🎬","Cinéma Le Palace"],["🪂","Dragonfly parachutisme"],["🐊","Ferme aux crocodiles"],["🎮","Game Factory"],["✈️","Musée Européen de l’Aviation de Chasse"],["🍬","Musée du Nougat"],["🤸","Trampoline Park"],["🌿","Yves Rocher"],["🏍️","Quad Ardèche"],["🎓","Chabrillan"],["🏋️","Liberty gim"],["✂️","Coiffeur Senso"],["💇","Design’R Coiffeur"],["🎡","Amusoir"],["🎢","Spirou"],["✨","La fabrique"]];
 var S=document.getElementById("spons");
 sp.forEach(function(x){var d=document.createElement("div");d.className="sp";d.innerHTML='<span>'+x[1]+'</span>';S.appendChild(d)});
 </script>
