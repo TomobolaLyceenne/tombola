@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tombola des terminales</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Cinzel:wght@700;900&family=DM+Serif+Display&family=Fredoka:wght@400;600;700&display=swap">
+<style>
+:root{--navy:#1b3a9c;--deep:#12236b;--sky:#8ec3f0;--red:#e5441f;--cream:#fbf1cf;--bg:#cfe3f8;--ink:#14246b;--card:#fde8cf;--card2:#ffd9ae;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1540;--ink:#fbf1cf;--card:#1a2870;--card2:#24358a;--sky:#2b4b9e}}
+:root[data-theme="dark"]{--bg:#0c1540;--ink:#fbf1cf;--card:#1a2870;--card2:#24358a;--sky:#2b4b9e}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Fredoka","Trebuchet MS",Verdana,sans-serif;line-height:1.5;overflow-x:hidden}
+.hero{position:relative;background:repeating-conic-gradient(from 0deg at 50% 62%,var(--navy) 0 6deg,var(--sky) 6deg 12deg);text-align:center;padding:34px 16px 70px;overflow:hidden}
+.star{position:absolute;color:var(--cream);text-shadow:0 0 0 var(--red),3px 3px 0 var(--red);font-size:44px;line-height:1}
+.s1{left:8%;top:22px;font-size:54px}.s2{right:8%;top:22px;font-size:54px}.s3{left:20%;top:84px}.s4{right:20%;top:84px}
+.sign{position:relative;display:inline-block;margin-top:70px;max-width:100%;background:var(--deep);border-radius:30px;padding:22px 30px 20px;border:12px solid var(--red);outline:5px dotted var(--cream);outline-offset:-6px;box-shadow:0 10px 0 rgba(0,0,0,.18)}
+.sign h1{margin:0;color:var(--cream);font-family:"Bowlby One",Impact,"Arial Black",sans-serif;font-weight:400;font-size:clamp(46px,13vw,92px);line-height:.95;text-transform:lowercase;text-shadow:4px 4px 0 var(--red)}
+.sign h1 span{display:block;font-family:"DM Serif Display",Georgia,serif;font-size:.5em;text-shadow:none;margin-top:4px}
+.tag{position:absolute;top:-32px;left:50%;transform:translateX(-50%);background:var(--red);color:var(--cream);font-weight:800;padding:6px 18px;border-radius:12px;white-space:nowrap;border:3px solid var(--cream)}
+.intro{max-width:580px;margin:26px auto 0;background:var(--deep);color:var(--cream);padding:14px 20px;border-radius:16px;font-weight:700;border:3px solid var(--cream)}
+.pills{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+.pill{background:var(--cream);color:var(--red);font-weight:800;padding:9px 18px;border-radius:999px;border:3px solid var(--red);box-shadow:3px 3px 0 var(--deep)}
+main{max-width:960px;margin:-34px auto 0;padding:0 16px 40px;position:relative}
+h2{margin:0 0 6px;font-family:"Bowlby One",Impact,"Arial Black",sans-serif;font-weight:400;font-size:clamp(28px,6vw,38px);color:var(--red);letter-spacing:.5px;text-align:center}
+h2:before,h2:after{content:"★";font-size:.6em;margin:0 12px;color:var(--navy)}
+@media (prefers-color-scheme:dark){h2:before,h2:after{color:var(--cream)}}
+.panel{background:var(--card);border-radius:24px;padding:26px 18px;margin-bottom:22px;box-shadow:0 6px 0 rgba(0,0,0,.14);border:4px solid var(--navy)}
+.date{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:16px}
+.date div{flex:1 1 200px;max-width:280px;text-align:center;background:var(--navy);color:var(--cream);border-radius:16px;padding:14px;border:4px solid var(--red)}
+.date small{display:block;text-transform:uppercase;letter-spacing:2px;font-size:12px;opacity:.85}
+.date b{font-family:"Bowlby One",Impact,"Arial Black",sans-serif;font-weight:400;font-size:26px}
+.sub{text-align:center;margin:0 0 18px;opacity:.85}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.t{--c:var(--red);--f:var(--cream);position:relative;display:flex;min-height:96px;background:var(--c);color:var(--f);border-radius:12px;filter:drop-shadow(3px 4px 0 rgba(0,0,0,.2));
+-webkit-mask:radial-gradient(circle 9px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;
+mask:radial-gradient(circle 9px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
+.t:nth-child(8n+1){--c:#e08350;--f:#fff8e6}
+.t:nth-child(8n+2){--c:#2a9d8f;--f:#fff}
+.t:nth-child(8n+3){--c:#f4c542;--f:#3a2a00}
+.t:nth-child(8n+4){--c:#7b4fb8;--f:#fff}
+.t:nth-child(8n+5){--c:#e86a9a;--f:#fff}
+.t:nth-child(8n+6){--c:#4aa3df;--f:#fff}
+.t:nth-child(8n+7){--c:#5fae4e;--f:#fff}
+.t:nth-child(8n){--c:#1b3a9c;--f:#fbf1cf}
+.t .stub{flex:0 0 70px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-right:3px dashed currentColor;font-size:34px;padding:8px 4px 8px 12px}
+.t .stub i{font-style:normal;font-size:11px;font-weight:800;letter-spacing:1px;opacity:.8;margin-top:2px}
+.t .body{flex:1;padding:12px 16px 12px 14px;display:flex;flex-direction:column;justify-content:center}
+.t b{font-family:"Bowlby One",Impact,"Arial Black",sans-serif;font-weight:400;font-size:21px;letter-spacing:.4px;line-height:1.15}
+.t em{font-style:normal;font-size:13px;font-weight:700;opacity:.9;margin-top:3px}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:clamp(6px,2vw,22px);max-width:760px;margin:10px auto 34px}
+.pod{flex:1;text-align:center;display:flex;flex-direction:column;align-items:center}
+.pod .medal{font-size:clamp(30px,8vw,46px);line-height:1}
+.pod .pn{font-family:"Bowlby One",Impact,"Arial Black",sans-serif;font-size:clamp(14px,3.6vw,22px);line-height:1.15;margin:4px 0 2px;padding:0 2px}
+.pod .pd{font-size:clamp(11px,2.8vw,14px);font-weight:700;opacity:.85;margin-bottom:8px;padding:0 2px}
+.pod .step{width:100%;border-radius:14px 14px 0 0;background:var(--navy);color:var(--cream);display:flex;align-items:flex-start;justify-content:center;padding-top:10px;font-family:"Bowlby One",Impact,"Arial Black",sans-serif;font-size:clamp(34px,9vw,56px);border:4px solid var(--red);border-bottom:0;box-shadow:inset 0 -8px 0 rgba(0,0,0,.15)}
+.pod.r1 .step{height:150px;background:var(--red);border-color:var(--navy)}
+.pod.r2 .step{height:110px}
+.pod.r3 .step{height:80px}
+.sp{background:#ffd9ae!important;color:#000;display:flex;align-items:center;justify-content:center;text-align:center;min-height:64px;gap:12px;background:var(--card);border:3px solid var(--navy);border-radius:16px;padding:10px 14px;box-shadow:3px 3px 0 var(--red);font-family:Castellar,"Cinzel","Times New Roman",serif;font-weight:900;text-transform:uppercase;letter-spacing:.8px;font-size:15px}
+.sp .lg{flex:0 0 46px;height:46px;border-radius:50%;background:var(--cream);border:3px solid var(--red);display:flex;align-items:center;justify-content:center;font-size:24px}
+.hook{max-width:760px;margin:26px auto 0;font-family:"Bowlby One",Impact,"Arial Black",sans-serif;font-size:clamp(24px,6.5vw,44px);line-height:1.1;color:var(--cream);text-shadow:3px 3px 0 var(--red),5px 5px 0 var(--deep)}
+.when{text-align:center;margin:6px 0 34px}
+.rv{display:inline-block;background:var(--red);color:var(--cream);font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:6px 20px;border-radius:999px;border:3px solid var(--cream);box-shadow:3px 3px 0 var(--deep);font-size:clamp(12px,3.4vw,16px);transform:rotate(-2deg)}
+.big{display:flex;align-items:center;justify-content:center;gap:clamp(8px,3vw,28px);margin-top:10px}
+.big b{font-family:"Bowlby One",Impact,"Arial Black",sans-serif;font-weight:400;font-size:clamp(38px,11.5vw,120px);line-height:1;color:var(--navy);text-shadow:4px 4px 0 var(--cream),8px 8px 0 var(--red);transform:rotate(-2deg);text-transform:uppercase}
+.big .st{font-size:clamp(28px,8vw,70px);color:var(--red);text-shadow:3px 3px 0 var(--navy)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .big b{color:var(--cream);text-shadow:4px 4px 0 var(--navy),8px 8px 0 var(--red)}}
+:root[data-theme="dark"] .big b{color:var(--cream);text-shadow:4px 4px 0 var(--navy),8px 8px 0 var(--red)}
+.t.mystery{grid-column:1/-1;justify-self:center;width:min(100%,560px);min-height:120px;margin-top:18px;background:linear-gradient(135deg,#7b4fb8,#e86a9a 55%,#f4c542);color:#fff}
+.t.mystery .stub{flex-basis:96px;font-size:48px}
+.t.mystery b{font-size:30px}
+.t.mystery em{font-size:22px;letter-spacing:4px}
+.spons{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:110px;border:3px dashed var(--navy);border-radius:18px;font-weight:700;opacity:.8;background:rgba(255,255,255,.25)}
+.spons span{font-size:28px}
+.full{width:100vw;margin-left:calc(50% - 50vw);border-radius:0;border-left:0;border-right:0;padding:30px clamp(14px,3vw,40px)}
+.full .grid{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+footer{text-align:center;padding:0 16px 34px;font-size:14px;opacity:.85}
+</style>
+</head>
+<body>
+<header class="hero">
+  <span class="star s1">★</span><span class="star s2">★</span><span class="star s3">★</span><span class="star s4">★</span>
+  <div class="sign">
+    <span class="tag">🎟️ Grand tirage</span>
+    <h1>tombola<span>des terminales</span></h1>
+  </div>
+  <p class="hook">Une tombola avec plus de 30 lots et 1 lot mystère !</p>
+  <p class="intro">Nous organisons une tombola pour nous aider à financer notre voyage à Cracovie et vous faire profiter de tous les lots à gagner !</p>
+  <div class="pills"><span class="pill">🎟️ 2 € le ticket</span><span class="pill">🎁 31 lots à gagner</span><span class="pill">🎲 Pleins de surprises</span></div>
+</header>
+<main>
+  <section class="when">
+    <span class="rv">Rendez-vous pour le tirage le</span>
+    <div class="big"><span class="st">★</span><b>20 janvier</b><span class="st">★</span></div>
+  </section>
+  <section class="panel full">
+    <h2>Les lots à gagner</h2>
+    <p class="sub">31 lots à remporter, dont un podium de choc</p>
+    <div class="podium" id="podium"></div>
+    <div class="grid" id="lots"></div>
+  </section>
+  <section class="panel full">
+    <h2>Nos sponsors</h2>
+    <p class="sub">Un grand merci à celles et ceux qui nous ont offert des lots ❤️</p>
+    <div class="grid" id="spons"></div>
+  </section>
+</main>
+<footer>Tombola organisée par les terminales · Chabrillan, Saint Jean-Baptiste</footer>
+<script>
+var podium=[
+["2","🪂","Saut en parachute","100 € de bons","r2"],
+["1","🎢","Places Spirou","2 adultes + 2 enfants","r1"],
+["3","🍳","Moulinex","","r3"]
+];
+var medals={"1":"🥇","2":"🥈","3":"🥉"};
+var P=document.getElementById("podium");
+podium.forEach(function(p){var d=document.createElement("div");d.className="pod "+p[4];
+d.innerHTML='<span class="medal">'+medals[p[0]]+'</span><span class="pn">'+p[2]+'</span><span class="pd">'+p[1]+' '+p[3]+'</span><div class="step">'+p[0]+'</div>';P.appendChild(d)});
+var lots=[
+[4,"🍽️","2 repas enfant","+ 2 apéros"],
+[5,"🎬","1 place de cinéma",""],
+[6,"🍽️","2 repas enfant","+ 2 apéros"],
+[7,"🎬","1 place de cinéma",""],
+[8,"🏋️","1 mois de salle premium",""],
+[9,"🎯","Laser game / bowling",""],
+[10,"✂️","32 € de réduction","chez le coiffeur"],
+[11,"🏋️","1 mois de salle premium",""],
+[12,"🏊","5 séances d’aquafitness",""],
+[13,"🤸","2 places de trampoline parc",""],
+[14,"🏋️","1 mois de salle premium",""],
+[15,"🏊","5 séances d’aquafitness",""],
+[16,"🫖","Bouilloire",""],
+[17,"💇","10 % chez le coiffeur",""],
+[18,"💄","Pochette Yves Rocher",""],
+[19,"🎲","1 jeu","+ 1 affiche"],
+[20,"🎲","1 jeu","+ 1 affiche"],
+[21,"🎲","1 jeu","+ 1 affiche"],
+[22,"🎲","1 jeu","+ 1 affiche"],
+[23,"📚","1 livre","+ 1 affiche"],
+[24,"🧸","1 Playmobil","+ 2 affiches"],
+[25,"📚","1 livre","+ 1 affiche"],
+[26,"🧸","1 Playmobil","+ 2 affiches"],
+[27,"📚","1 livre","+ 1 affiche"],
+[28,"🍹","1 repas enfant","+ 1 apéro"],
+[29,"📚","1 livre","+ 1 affiche"],
+[30,"🖊️","Merch Chab","stylo, petit sac"],
+[31,"🎁","Colis mystère","???"]
+];
+var L=document.getElementById("lots");
+lots.forEach(function(l){var n=l[0];var d=document.createElement("div");d.className="t"+(n==31?" mystery":"");
+d.innerHTML='<div class="stub">'+l[1]+'</div><div class="body"><b>'+l[2]+'</b>'+(l[3]?'<em>'+l[3]+'</em>':'')+'</div>';L.appendChild(d)});
+var sp=[["🎲","Ludicoop"],["🍽️","Baume"],["🍺","Brasserie"],["🎬","Cinéma Palace"],["🪂","Dragonfly parachutisme"],["🐊","Ferme aux crocodiles"],["🎮","Game Factory"],["✈️","Musée Européen de l’Aviation de Chasse"],["🍬","Musée du Nougat"],["💧","Senso"],["🤸","Trampoline Park"],["🌿","Yves Rocher"],["🏍️","Quad Ardèche"],["🎓","Chabrillan"],["🏋️","Liberty gim"],["✂️","Coiffeur Senso"],["💇","Design’R Coiffeur"],["🎡","Amusoir"],["🎢","Spirou"],["✨","La fabrique"]];
+var S=document.getElementById("spons");
+sp.forEach(function(x){var d=document.createElement("div");d.className="sp";d.innerHTML='<span>'+x[1]+'</span>';S.appendChild(d)});
+</script>
+</body>
+</html>
