@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tombola des terminales</title>
+<meta name="claude:search" content="Page de la tombola des terminales pour financer un voyage à Cracovie : une cinquantaine de lots, un podium, des colis mystère et la liste des sponsors. Tirage le 23 janvier. Style affiche rétro bleu et rouge avec des tickets colorés.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Cinzel:wght@700;900&family=DM+Serif+Display&family=Fredoka:wght@400;600;700&display=swap">
 <style>
 :root{--navy:#1b3a9c;--deep:#12236b;--sky:#8ec3f0;--red:#e5441f;--cream:#fbf1cf;--bg:#cfe3f8;--ink:#14246b;--card:#fde8cf;--card2:#ffd9ae;
@@ -78,6 +79,11 @@ mask:radial-gradient(circle 9px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat
 .spons span{font-size:28px}
 .full{width:100vw;margin-left:calc(50% - 50vw);border-radius:0;border-left:0;border-right:0;padding:30px clamp(14px,3vw,40px)}
 .full .grid{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.full .mgrid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.mh{text-align:center;font-family:"Bowlby One",Impact,"Arial Black",sans-serif;font-weight:400;font-size:clamp(20px,5vw,30px);color:var(--red);margin:38px 0 16px}
+.t.m{min-height:84px;background:linear-gradient(135deg,#7b4fb8,#e86a9a 55%,#f4c542);color:#fff}
+.t.m b{font-size:18px}
+.t.m em{letter-spacing:4px}
 footer{text-align:center;padding:0 16px 34px;font-size:14px;opacity:.85}
 </style>
 </head>
@@ -88,21 +94,23 @@ footer{text-align:center;padding:0 16px 34px;font-size:14px;opacity:.85}
     <span class="tag">🎟️ Grand tirage</span>
     <h1>tombola<span>des terminales</span></h1>
   </div>
-  <p class="hook">Une tombola avec plus de 30 lots et 1 lot mystère !</p>
+  <p class="hook">Une tombola avec une cinquantaine de lots dont quelques lots mystère !</p>
   <p class="intro">Nous organisons une tombola pour nous aider à financer notre voyage à Cracovie et vous faire profiter de tous les lots à gagner !</p>
-  <div class="pills"><span class="pill">🎟️ 2 € le ticket</span><span class="pill">🎁 31 lots à gagner</span><span class="pill">🎲 Pleins de surprises</span></div>
+  <div class="pills"><span class="pill">🎟️ 2 € le ticket</span><span class="pill">🎁 Une cinquantaine de lots</span><span class="pill">🎲 Pleins de surprises</span></div>
 </header>
 <main>
   <section class="when">
     <span class="rv">Rendez-vous pour le tirage le</span>
-    <div class="big"><span class="st">★</span><b>20 janvier</b><span class="st">★</span></div>
+    <div class="big"><span class="st">★</span><b>23 janvier</b><span class="st">★</span></div>
   </section>
   <section class="panel full">
     <h2>Les lots à gagner</h2>
-    <p class="sub">31 lots à remporter, dont un podium de choc</p>
+    <p class="sub">Une cinquantaine de lots à remporter, dont un podium de choc</p>
     <div class="podium" id="podium"></div>
     <p class="note">Certains lots reviennent plusieurs fois : ce sont bien des lots différents, simplement identiques à gagner !</p>
     <div class="grid" id="lots"></div>
+    <h3 class="mh">🎁 + des colis mystère à gagner !</h3>
+    <div class="grid mgrid" id="mys"></div>
   </section>
   <section class="panel full">
     <h2>Nos sponsors</h2>
@@ -113,7 +121,7 @@ footer{text-align:center;padding:0 16px 34px;font-size:14px;opacity:.85}
 <footer>Tombola organisée par les terminales · Chabrillan, Saint Jean-Baptiste</footer>
 <script>
 var podium=[
-["2","🪂","Saut en parachute","100 € de bons","r2"],
+["2","🪂","Saut en parachute","100 € de bons d’achat","r2"],
 ["1","🎢","Places Spirou","2 adultes + 2 enfants","r1"],
 ["3","🥤","Moulinex","Mixeur","r3"]
 ];
@@ -122,41 +130,45 @@ var P=document.getElementById("podium");
 podium.forEach(function(p){var d=document.createElement("div");d.className="pod "+p[4];
 d.innerHTML='<span class="medal">'+medals[p[0]]+'</span><span class="pn">'+p[2]+'</span><span class="pd">'+p[1]+' '+p[3]+'</span><div class="step">'+p[0]+'</div>';P.appendChild(d)});
 var lots=[
-[4,"🍽️","2 repas enfant","+ 2 apéros"],
-[5,"🎬","1 place de cinéma",""],
-[6,"🍽️","2 repas enfant","+ 2 apéros"],
-[7,"🎬","1 place de cinéma",""],
-[8,"🏋️","1 mois de salle premium",""],
-[9,"🎯","Laser game / bowling",""],
-[10,"✂️","32 € de réduction","chez Coiffeur Senso"],
-[11,"🏋️","1 mois de salle premium",""],
-[12,"🏊","5 séances d’aquafitness",""],
-[13,"🤸","2 places de trampoline parc",""],
-[14,"🏋️","1 mois de salle premium",""],
-[15,"🏊","5 séances d’aquafitness",""],
-[16,"🫖","Bouilloire",""],
-[17,"💇","10 % de réduction","chez Design’R Coiffeur"],
-[18,"💄","Pochette Yves Rocher",""],
-[19,"🎲","1 jeu","+ 1 affiche"],
-[20,"🎲","1 jeu","+ 1 affiche"],
-[21,"🎲","1 jeu","+ 1 affiche"],
-[22,"🎲","1 jeu","+ 1 affiche"],
-[23,"📚","1 livre","+ 1 affiche"],
-[24,"🧸","1 Playmobil","+ 2 affiches"],
-[25,"📚","1 livre","+ 1 affiche"],
-[26,"🧸","1 Playmobil","+ 2 affiches"],
-[27,"📚","1 livre","+ 1 affiche"],
-[28,"🍹","1 repas enfant","+ 1 apéro"],
-[29,"📚","1 livre","+ 1 affiche"],
-[30,"🖊️","Merch Chab","stylo, petit sac"],
-[31,"🎁","Colis mystère","???"]
+[4,"🤸","2 places de trampoline park","1 h"],
+[5,"🏎️","Karting",""],
+[6,"🎳","Bowling",""],
+[7,"🎯","1 laser game / bowling",""],
+[8,"💄","Pochette Yves Rocher",""],
+[9,"🏋️","Bon d’1 mois de salle premium",""],
+[10,"🏍️","1 baptême de quad ou moto",""],
+[11,"🎬","1 place de cinéma",""],
+[12,"✂️","32 € de réduction","chez Coiffeur Senso"],
+[13,"🍽️","2 repas enfant","+ 2 apéros"],
+[14,"🎁","Colis La Fabrique",""],
+[15,"🏊","Bon de 5 séances d’aquafitness",""],
+[16,"💇","10 % de réduction","chez Design’R Coiffeur"],
+[17,"🫖","Bouilloire",""],
+[18,"🍽️","2 repas enfant","+ 2 apéros"],
+[19,"🎬","1 place de cinéma",""],
+[20,"🏊","Bon de 5 séances d’aquafitness",""],
+[21,"✈️","4 places musée de l’aviation","2 adultes + 2 enfants"],
+[22,"🧺","Panier garni","avec alcool · réservé aux majeurs"],
+[23,"🏍️","1 baptême de quad ou moto",""],
+[24,"🏋️","Bon d’1 mois de salle premium",""],
+[25,"🏊","Bon de 5 séances d’aquafitness",""],
+[26,"✈️","4 places musée de l’aviation","2 adultes + 2 enfants"],
+[27,"🍬","2 entrées pour le palais des bonbons",""],
+[28,"🏋️","Bon d’1 mois de salle premium",""],
+[29,"🍹","1 repas enfant","+ 1 apéro"],
+[30,"🌳","2 places d’accrobranche",""],
+[31,"🐊","2 places enfant (3-12 ans)","ferme aux crocodiles"],
+[32,"✈️","4 places musée de l’aviation","2 adultes + 2 enfants"]
 ];
 var L=document.getElementById("lots");
-lots.forEach(function(l){var n=l[0];var d=document.createElement("div");d.className="t"+(n==31?" mystery":"");
+lots.forEach(function(l){var n=l[0];var d=document.createElement("div");d.className="t";
 d.innerHTML='<div class="stub">'+l[1]+'</div><div class="body"><b>'+l[2]+'</b>'+(l[3]?'<em>'+l[3]+'</em>':'')+'</div>';L.appendChild(d)});
-var sp=[["🎲","Ludicoop"],["🍽️","Baume"],["🍺","La brasserie"],["🎬","Cinéma Le Palace"],["🪂","Dragonfly parachutisme"],["🐊","Ferme aux crocodiles"],["🎮","Game Factory"],["✈️","Musée Européen de l’Aviation de Chasse"],["🍬","Musée du Nougat"],["🤸","Trampoline Park"],["🌿","Yves Rocher"],["🏍️","Quad Ardèche"],["🎓","Chabrillan"],["🏋️","Liberty gim"],["✂️","Coiffeur Senso"],["💇","Design’R Coiffeur"],["🎡","Amusoir"],["🎢","Spirou"],["✨","La fabrique"]];
+var M=document.getElementById("mys");
+for(var i=0;i<16;i++){var m=document.createElement("div");m.className="t m";m.innerHTML='<div class="stub">🎁</div><div class="body"><b>Colis mystère</b><em>???</em></div>';M.appendChild(m)}
+var sp=[["🎲","Ludicoop"],["🍽️","Baume"],["🍺","La brasserie"],["🎬","Cinéma Le Palace"],["🪂","Dragonfly parachutisme"],["🐊","Ferme aux crocodiles"],["🎮","Game Factory"],["✈️","Musée Européen de l’Aviation de Chasse"],["🍬","Musée du Nougat"],["🍭","Le palais des bonbons"],["🤸","Trampoline Park"],["🌿","Yves Rocher"],["🏍️","Quad Ardèche"],["🎓","Chabrillan"],["🏋️","Liberty gim"],["✂️","Coiffeur Senso"],["💇","Design’R Coiffeur"],["🎡","Amusoir"],["🎢","Spirou"],["✨","La fabrique"]];
 var S=document.getElementById("spons");
 sp.forEach(function(x){var d=document.createElement("div");d.className="sp";d.innerHTML='<span>'+x[1]+'</span>';S.appendChild(d)});
 </script>
 </body>
 </html>
+
